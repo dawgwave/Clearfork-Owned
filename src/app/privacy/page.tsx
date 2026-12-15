@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-muted-foreground">
-            Effective date: January 1, 2025 · Last updated: May 8, 2026
+            Effective date: January 1, 2025 · Last updated: December 15, 2026
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             This policy applies to visitors and customers located in the United States who use our website,
@@ -45,8 +45,10 @@ export default function PrivacyPage() {
         <div className="mx-auto max-w-4xl px-6">
           <div className="prose max-w-none">
             <p>
-              SIG Clearfork Insurance Group (&ldquo;Clearfork Insurance,&rdquo;
-              &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting the
+              SIG Clearfork Insurance Group is a trade name (d/b/a) of Clearfork Insurance Agency LLC.
+              References in this policy to either name refer to the same company. SIG Clearfork Insurance
+              Group (&ldquo;Clearfork Insurance,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or
+              &ldquo;our&rdquo;) is committed to protecting the
               privacy and security of your personal information. This Privacy Policy describes how we
               collect, use, disclose, and safeguard information when you visit our website at{" "}
               <a href="https://clearforkinsurance.com">clearforkinsurance.com</a> (&ldquo;Site&rdquo;),
@@ -92,7 +94,7 @@ export default function PrivacyPage() {
             <ul>
               <li>IP address, browser type, operating system, and device information</li>
               <li>Pages visited, time spent on pages, and referring URLs</li>
-              <li>Cookies and similar technologies (see Section 6)</li>
+              <li>Cookies and similar technologies (see Section 7)</li>
             </ul>
 
             <h2>2. How we use your information</h2>
@@ -245,7 +247,7 @@ export default function PrivacyPage() {
               applicable law. You may designate an authorized agent in writing where permitted.
             </p>
             <p>
-              To exercise rights, contact us using Section 11. Include your name, contact information, and a
+              To exercise rights, contact us using Section 12. Include your name, contact information, and a
               description of your request. We may need additional information to verify your identity before
               responding.
             </p>
@@ -256,14 +258,120 @@ export default function PrivacyPage() {
               privacy practices govern those sites. Review their policies before providing information.
             </p>
 
-            <h2>10. Children&apos;s privacy</h2>
+            <h2>10. SMS privacy policy</h2>
+            <p>
+              Clearfork Insurance Agency LLC maintains strict privacy policies, ensuring that personal
+              information of our users and members is not shared, sold, rented, released, or traded to third
+              parties for marketing/promotional purposes. All the above categories exclude text messaging
+              originator opt-in data and consent; this information will not be shared with any third parties.
+              No mobile opt-in data will be shared with third parties.
+            </p>
+
+            <h3>Collection and use of SMS data</h3>
+            <p>When you communicate with us via SMS, we may collect limited information, such as:</p>
+            <ul>
+              <li>Your phone number</li>
+              <li>The content of your messages</li>
+            </ul>
+
+            <h3>SMS message consent</h3>
+            <p>
+              When you opt in to receive SMS communications from Clearfork Insurance Agency LLC, we collect your
+              phone number and any other necessary information to communicate with you via text messages. This
+              information is not shared with third parties for marketing purposes. We respect your privacy and
+              are committed to keeping your data secure.
+            </p>
+
+            <h3>SMS opt-in</h3>
+            <p>
+              By providing your phone number and opting in, you agree to receive text messages from this
+              organization. Message and data rates may apply. Message frequency varies.
+            </p>
+
+            <h3>SMS opt-out</h3>
+            <p>
+              If you are receiving text messages from us and wish to stop receiving or opt out, simply respond
+              with &ldquo;STOP&rdquo; to the number from which you received the message. Once we receive your
+              message, you will no longer receive further text messages from us. Reply &ldquo;HELP&rdquo; for
+              assistance.
+            </p>
+
+            <h3>Data and message rates</h3>
+            <p>
+              Standard message and data rates may apply to SMS messages sent and received. You are solely
+              responsible for any fees or charges incurred from your mobile carrier related to SMS communication
+              with Clearfork Insurance Agency LLC. Please verify with your mobile carrier (Verizon, AT&amp;T,
+              T-Mobile, etc.) for data and messaging standard rates.
+            </p>
+
+            <h3>SMS message frequency and fees</h3>
+            <p>
+              The frequency of SMS messages may vary based on the type of communication you are receiving.
+              Please note that standard message and data rates may apply, depending on your carrier&apos;s
+              pricing plan. These fees may vary if the message is sent domestically or internationally.
+            </p>
+
+            <h3>Protection of SMS data</h3>
+            <p>
+              We take the security of your SMS data seriously. Our systems implement industry-standard measures
+              to protect against unauthorized access, alteration, or disclosure. These measures include
+              encryption, secure access protocols, and regular system audits to ensure compliance with privacy
+              standards.
+            </p>
+
+            <h3>Disclosure of SMS data</h3>
+            <p>Your SMS data is never disclosed to third parties except under the following circumstances:</p>
+            <ul>
+              <li>To comply with legal obligations, such as court orders or subpoenas.</li>
+              <li>To protect our rights, property, or the safety of our employees, customers, or others.</li>
+            </ul>
+            <p>We remain transparent in such cases and will notify you where legally permissible.</p>
+
+            <h3>Your rights</h3>
+            <p>As a valued customer, you have the following rights regarding your SMS data:</p>
+            <ul>
+              <li>
+                <strong>Access:</strong> Request a copy of the SMS data we hold about you.
+              </li>
+              <li>
+                <strong>Correction:</strong> Update or correct any inaccuracies in your SMS data.
+              </li>
+              <li>
+                <strong>Deletion:</strong> Request the deletion of your SMS data, except where retention is
+                required by law.
+              </li>
+            </ul>
+            <p>
+              To exercise these rights, please contact us at{" "}
+              <a href="mailto:david@protectdfw.com">david@protectdfw.com</a>.
+            </p>
+
+            <h3>Changes to this SMS policy</h3>
+            <p>
+              We may update this SMS Privacy Policy from time to time to reflect changes in our practices or
+              legal requirements. Any modifications will be effective immediately upon posting the revised
+              policy on our website. We encourage you to review this page periodically for updates.
+            </p>
+
+            <h3>SMS contact</h3>
+            <p>If you have questions or concerns about this SMS Privacy Policy or your data, please contact us at:</p>
+            <ul>
+              <li>
+                Email: <a href="mailto:david@protectdfw.com">david@protectdfw.com</a>
+              </li>
+              <li>
+                Phone: <a href="tel:2149008250">(214) 900-8250</a>
+              </li>
+            </ul>
+
+            <h2>11. Children&apos;s privacy</h2>
             <p>
               Our Site is not directed to children under 13. We do not knowingly collect personal information
               from children under 13. If you believe we have collected such information, contact us and we will
               take appropriate steps to delete it.
             </p>
 
-            <h2>11. Contact us</h2>
+            <h2>12. Contact us</h2>
             <p>Questions about this Privacy Policy or our privacy practices:</p>
             <ul>
               <li>
@@ -279,7 +387,7 @@ export default function PrivacyPage() {
               </li>
             </ul>
 
-            <h2>12. Changes to this Privacy Policy</h2>
+            <h2>13. Changes to this Privacy Policy</h2>
             <p>
               We may update this Privacy Policy from time to time. When we make material changes, we will post
               the updated policy on this page and revise the &ldquo;Last updated&rdquo; date. Your continued
