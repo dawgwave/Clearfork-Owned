@@ -3,7 +3,7 @@ import { isRecaptchaSiteKeyConfigured } from "@/lib/recaptcha";
 
 export async function submitLineQuoteToApi(
   quoteType: LineQuoteType,
-  data: Record<string, string>,
+  data: Record<string, string | boolean>,
 ): Promise<{ id: number }> {
   let recaptchaToken: string | undefined;
   const win = window as unknown as {

@@ -122,6 +122,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, id: insertedId });
     }
 
+    if (data.smsConsent !== true) {
+      return NextResponse.json(
+        { message: "SMS consent is required to submit this form." },
+        { status: 400 },
+      );
+    }
+
     if (!(await verifyCaptchaIfNeeded(str(data.recaptchaToken)))) {
       return NextResponse.json(
         { message: "reCAPTCHA verification failed" },

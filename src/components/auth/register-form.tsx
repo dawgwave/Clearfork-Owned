@@ -12,6 +12,8 @@ import { Loader2, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { useAuth } from "@/components/auth/auth-provider";
 import { OauthSignInButtons } from "@/components/auth/oauth-sign-in-buttons";
+import { SmsConsentCheckbox } from "@/components/sms-consent-checkbox";
+import { SMS_CONSENT_REQUIRED_MESSAGE } from "@/lib/sms-consent";
 
 interface RegisterFormData {
   email: string;
@@ -20,6 +22,7 @@ interface RegisterFormData {
   firstName: string;
   lastName: string;
   phone?: string;
+  smsConsent?: boolean;
 }
 
 interface RegisterFormProps {
@@ -50,6 +53,8 @@ export function RegisterForm({
   } = useForm<RegisterFormData>();
 
   const password = watch("password");
+  // Phone is optional here; SMS consent is only required once a number is entered.
+  const hasPhone = !!watch("phone")?.trim();
 
   const onSubmit = async (data: RegisterFormData) => {
     setIsLoading(true);
@@ -62,6 +67,7 @@ export function RegisterForm({
         firstName: data.firstName,
         lastName: data.lastName,
         phone: data.phone,
+        smsConsent: data.smsConsent === true,
       });
 
       if (!result.success) {
@@ -169,6 +175,18 @@ export function RegisterForm({
               disabled={isLoading}
             />
           </div>
+
+          {hasPhone && (
+            <SmsConsentCheckbox
+              id="smsConsent"
+              disabled={isLoading}
+              {...register("smsConsent", {
+                validate: (v, values) =>
+                  !values.phone?.trim() || v === true || SMS_CONSENT_REQUIRED_MESSAGE,
+              })}
+              error={errors.smsConsent?.message}
+            />
+          )}
 
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>

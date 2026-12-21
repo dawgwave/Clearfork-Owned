@@ -18,12 +18,14 @@ import {
 import { submitLineQuoteToApi } from "@/lib/quote-submit-line-client";
 import { US_STATES } from "@/lib/quote-types";
 import { cn } from "@/lib/utils";
+import { SmsConsentCheckbox } from "@/components/sms-consent-checkbox";
 
-function defaultValuesFor(type: LineQuoteType): Record<string, string> {
-  const out: Record<string, string> = {};
+function defaultValuesFor(type: LineQuoteType): Record<string, string | boolean> {
+  const out: Record<string, string | boolean> = {};
   for (const f of LINE_QUOTE_FORM_FIELDS[type]) {
     out[f.key] = "";
   }
+  out.smsConsent = false;
   return out;
 }
 
@@ -57,7 +59,7 @@ export function LineQuoteForm({ quoteType }: Props) {
     try {
       const { id } = await submitLineQuoteToApi(
         quoteType,
-        values as Record<string, string>,
+        values as Record<string, string | boolean>,
       );
       setDoneId(id);
       reset(defaults);
@@ -183,6 +185,12 @@ export function LineQuoteForm({ quoteType }: Props) {
               );
             })}
           </div>
+
+          <SmsConsentCheckbox
+            id="smsConsent"
+            {...register("smsConsent")}
+            error={errors.smsConsent?.message as string | undefined}
+          />
 
           {formError ? (
             <p className="text-sm text-destructive">{formError}</p>

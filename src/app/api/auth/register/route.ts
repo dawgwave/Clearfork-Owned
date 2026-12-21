@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createUser, generateToken } from '@/lib/auth';
 import { isRecaptchaVerificationEnabled, verifyRecaptcha } from '@/lib/recaptcha';
+import { SMS_CONSENT_REQUIRED_MESSAGE } from '@/lib/sms-consent';
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { email, password, firstName, lastName, phone, recaptchaToken } = body;
+    const { email, password, firstName, lastName, phone, smsConsent, recaptchaToken } = body;
 
     // Validate required fields
     if (!email || !password) {
@@ -28,6 +29,14 @@ export async function POST(request: NextRequest) {
     if (password.length < 8) {
       return NextResponse.json(
         { error: 'Password must be at least 8 characters long' },
+        { status: 400 }
+      );
+    }
+
+    // A phone number may only be stored with SMS consent
+    if (typeof phone === 'string' && phone.trim() !== '' && smsConsent !== true) {
+      return NextResponse.json(
+        { error: SMS_CONSENT_REQUIRED_MESSAGE },
         { status: 400 }
       );
     }
