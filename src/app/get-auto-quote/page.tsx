@@ -43,6 +43,8 @@ import {
 } from "@/lib/quote-types";
 import { isAllowedQuoteUploadFile } from "@/lib/quote-upload";
 import { submitQuoteRequestToApi } from "@/lib/quote-submit-client";
+import { SmsConsentCheckbox } from "@/components/sms-consent-checkbox";
+import { SMS_CONSENT_REQUIRED_MESSAGE } from "@/lib/sms-consent";
 import { cn } from "@/lib/utils";
 
 type FlatQuoteField = Exclude<keyof QuoteFormValues, "extraDrivers" | "extraVehicles">;
@@ -70,6 +72,9 @@ export default function GetAutoQuotePage() {
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  /** Kept outside quoteFormSchema so the AI assistant cannot tick it for the user. */
+  const [smsConsent, setSmsConsent] = useState(false);
+  const [smsConsentError, setSmsConsentError] = useState<string | null>(null);
   const [stateOptionsOpen, setStateOptionsOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const stateFieldRef = useRef<HTMLDivElement>(null);
@@ -341,12 +346,18 @@ export default function GetAutoQuotePage() {
     });
     form.reset(defaultQuoteValues);
     setUploadedFile(null);
+    setSmsConsent(false);
+    setSmsConsentError(null);
   }, [form, toast]);
 
   const onSubmit = async (data: QuoteFormValues) => {
+    if (!smsConsent) {
+      setSmsConsentError(SMS_CONSENT_REQUIRED_MESSAGE);
+      return;
+    }
     setIsSubmitting(true);
     try {
-      await submitQuoteRequestToApi(data);
+      await submitQuoteRequestToApi(data, smsConsent);
       completeQuoteSubmitSuccess();
     } catch (e) {
       toast({
@@ -366,9 +377,19 @@ export default function GetAutoQuotePage() {
     return new Promise((resolve, reject) => {
       form.handleSubmit(
         async (data) => {
+          if (!smsConsent) {
+            setSmsConsentError(SMS_CONSENT_REQUIRED_MESSAGE);
+            toast({
+              title: "Consent required",
+              description: SMS_CONSENT_REQUIRED_MESSAGE,
+              variant: "destructive",
+            });
+            reject(new Error("sms-consent"));
+            return;
+          }
           setIsSubmitting(true);
           try {
-            await submitQuoteRequestToApi(data);
+            await submitQuoteRequestToApi(data, smsConsent);
             completeQuoteSubmitSuccess();
             resolve();
           } catch (e) {
@@ -395,7 +416,7 @@ export default function GetAutoQuotePage() {
         },
       )();
     });
-  }, [form, toast, completeQuoteSubmitSuccess]);
+  }, [form, toast, completeQuoteSubmitSuccess, smsConsent]);
 
   const fieldTooltips: Partial<Record<FlatQuoteField, string>> = {
     firstName: "Your legal first name as it appears on your driver's license.",
@@ -1183,6 +1204,19 @@ export default function GetAutoQuotePage() {
                             "No",
                           ])}
                         </div>
+                      </div>
+
+                      {/* SMS consent (required) */}
+                      <div className="pt-4 border-t">
+                        <SmsConsentCheckbox
+                          id="smsConsent"
+                          checked={smsConsent}
+                          onChange={(e) => {
+                            setSmsConsent(e.target.checked);
+                            if (e.target.checked) setSmsConsentError(null);
+                          }}
+                          error={smsConsentError ?? undefined}
+                        />
                       </div>
 
                       {/* Submit */}

@@ -4,6 +4,7 @@ import { isRecaptchaSiteKeyConfigured } from "@/lib/recaptcha";
 /** POST /api/quote-submit; throws if the quote was not persisted. */
 export async function submitQuoteRequestToApi(
   data: QuoteFormValues,
+  smsConsent: boolean,
 ): Promise<{ id: number }> {
   let recaptchaToken: string | undefined;
   const win = window as unknown as {
@@ -26,7 +27,7 @@ export async function submitQuoteRequestToApi(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
-    body: JSON.stringify({ ...data, recaptchaToken }),
+    body: JSON.stringify({ ...data, smsConsent, recaptchaToken }),
   });
 
   let body: unknown;

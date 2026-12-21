@@ -29,6 +29,7 @@ interface AuthContextType {
     firstName: string;
     lastName: string;
     phone?: string;
+    smsConsent?: boolean;
   }) => Promise<{ success: boolean; error?: string }>;
   refreshUser: () => Promise<void>;
   hasRole: (roleName: string) => boolean;
@@ -123,6 +124,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     firstName: string;
     lastName: string;
     phone?: string;
+    smsConsent?: boolean;
   }) => {
     try {
       // Get reCAPTCHA token if available

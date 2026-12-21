@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { z } from "zod";
+import { smsConsentSchema } from "@/lib/sms-consent";
 
 /** Stored on `quote_requests.quote_type` (and used by `/api/quote-submit`). */
 export const LINE_QUOTE_TYPES = [
@@ -66,6 +67,7 @@ const contact = z.object({
   lastName: z.string().min(1, "Required"),
   emailAddress: z.string().email("Valid email required"),
   phoneNumber: z.string().min(7, "Phone required"),
+  smsConsent: smsConsentSchema,
   streetAddress: z.string().min(1, "Street address required"),
   state: z.string().min(1, "State required"),
   zipCode: z.string().min(3, "ZIP required"),
